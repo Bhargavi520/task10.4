@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+    <div ng-app="myApp" ng-controller="Myctrl">
+        Email:
+        <input type="email" ng-model="email" placeholder="Enter email">
+        <button ng-click="submit()">SUBMIT</button>
+        <p>{{value}}</p>
+    </div>
+    <script>
+        var app=angular.module("myApp",[]);
+        app.controller("Myctrl",function($scope){
+            $scope.submit=function(){
+                if($scope.email && $scope.email.includes("@") && $scope.email.includes(".")){
+                    $scope.value="Valid email address";
+                }else{
+                    $scope.value="Invalid email address";
+                }
+            }
+
+        })
+    </script>
+
+</body>
+</html>
